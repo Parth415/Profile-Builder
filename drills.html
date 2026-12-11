@@ -13,7 +13,7 @@
    COLOUR white ground, ink #14161a, deep teal #0b5d63 lead, one hue per topic, brick for wrong; night #0d1416
    TYPE Libre Caslon Text titles + Inter text
    LAYOUT home: title, then a grid of topic tabs (3 / 2 / 1 columns); drill: sticky score bar over one 820px column */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e6ecec);--mute:light-dark(#545b63,#9fb0b2);--rule:light-dark(#dfe3e6,#24343a);--soft:light-dark(#f2f6f6,#13201f);--teal:light-dark(#0b5d63,#5fc3c9);--ok:light-dark(#1d6b3a,#6fd39a);--bad:light-dark(#a5302a,#ff8a80)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e6ecec);--mute:light-dark(#545b63,#9fb0b2);--rule:light-dark(#dfe3e6,#24343a);--soft:light-dark(#f2f6f6,#13201f);--teal:light-dark(#0b5d63,#5fc3c9);--ok:light-dark(#1d6b3a,#6fd39a);--bad:light-dark(#a5302a,#ff8a80);--flag:light-dark(#9a6a12,#f0c060)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:150px}
@@ -53,7 +53,7 @@ a{color:var(--teal)}
 .strip a.ok{background:var(--ok);border-color:var(--ok)}.strip a.no{background:var(--bad);border-color:var(--bad)}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
 button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--rule);background:var(--soft);color:var(--ink);cursor:pointer}
-button:hover{border-color:var(--teal)}
+@media(hover:hover){button:hover{border-color:var(--teal)}}
 button.pri{background:var(--teal);border-color:var(--teal);color:var(--bg)}
 button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .dhead{padding-top:24px;padding-bottom:4px}
@@ -71,6 +71,31 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offse
 .ex{margin-top:12px;padding:14px 16px;border-radius:8px;background:var(--soft);border-left:4px solid var(--c)}
 .ex>b{color:var(--c)}
 .ex button{margin-top:10px;display:block}
+/* mock exam: answers held until submit */
+.strip a.ans{background:var(--teal);border-color:var(--teal)}
+.strip a.fl{background:var(--flag);border-color:var(--flag)}
+.opts .sel{border:2px solid var(--teal);background:color-mix(in srgb,var(--teal) 12%,var(--bg))}
+.qfoot{display:flex;justify-content:flex-end;margin-top:8px}
+.qfoot button{font-size:14px;min-height:40px;background:transparent}
+.qfoot button[aria-pressed=true]{border-color:var(--flag);color:var(--flag)}
+.q.flagged .tag::after{content:" · Flagged";color:var(--flag);font-weight:600}
+.confirm{margin-top:10px;padding:12px 14px;border-radius:8px;background:var(--soft);border-left:4px solid var(--flag);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.confirm p{margin:0}
+.intro{padding:20px 0 36px}
+.intro ul{padding-left:20px;margin:12px 0 20px}
+.intro li{margin:4px 0}
+.plan{display:grid;gap:6px;margin:14px 0 22px;font-size:15px}
+.plan div,.brk div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.res{padding:8px 0 28px;border-bottom:1px solid var(--rule)}
+.res .big{font:700 clamp(40px,8vw,64px)/1 "Libre Caslon Text",serif;margin:6px 0}
+.res .verdict{font-weight:700}
+.res .verdict.pass{color:var(--ok)}.res .verdict.fail{color:var(--bad)}
+.brk{display:grid;gap:10px;margin:18px 0}
+.brk .meter{grid-column:1/-1;height:8px;border-radius:4px;background:var(--soft);overflow:hidden}
+.brk .meter i{display:block;height:100%;background:var(--c)}
+.misslist{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.misslist a{display:block;text-decoration:none;padding:8px 12px;border:1px solid var(--rule);border-radius:8px;color:var(--ink)}
+.misslist a span{color:var(--mute);font-size:14px}
 .hide{display:none!important}
 .done{padding:26px 0}
 .done h2{margin-bottom:8px}
@@ -94,7 +119,7 @@ footer{padding-top:24px;padding-bottom:48px;color:var(--mute);font-size:14px}
 <div class="wrap tiles" id="tiles"></div>
 <div class="wrap extra">
 <a class="tile" href="#mixed" style="--c:var(--teal)"><span class="d">All topics</span><h3>Mixed practice: 20 random questions</h3><p>A fresh random set from every topic each time you start.</p><span class="meta"><span id="mixmeta">Not started</span><span>Start →</span></span></a>
-<a class="tile" href="#mock" style="--c:var(--teal)"><span class="d">Exam rehearsal</span><h3>Mock exam: 65 questions, 90 minutes</h3><p>Same length and time as the real exam, drawn from all topics. Aim for 70% or more.</p><span class="meta"><span id="mockmeta">Not started</span><span>Start →</span></span></a>
+<a class="tile" href="#mock" style="--c:var(--teal)"><span class="d">Exam rehearsal</span><h3>Mock exam: 65 questions, 90 minutes</h3><p>Same length and time as the real exam, weighted across all 7 topics. No marking until you submit, then a score, a topic breakdown and explanations for every miss.</p><span class="meta"><span id="mockmeta">Not started</span><span>Start →</span></span></a>
 </div>
 <div class="wrap"><div class="share"><p><b>Studying with friends?</b> Every topic has its own link. Open a topic and use “Copy link to this drill”, or copy the address of this page.</p><button id="copyHome">Copy link to this page</button></div></div>
 </section>
@@ -102,10 +127,12 @@ footer{padding-top:24px;padding-bottom:48px;color:var(--mute);font-size:14px}
 <section id="drill" class="hide">
 <div class="bar"><div class="wrap narrow">
 <div class="row"><div class="score" id="sc"></div>
-<div class="btns"><button id="missed">Show only missed</button><button id="reset">Start again</button><button id="copy">Copy link to this drill</button></div></div>
+<div class="btns"><button class="pri hide" id="submit">Submit exam</button><button id="missed">Show only missed</button><button id="reset">Start again</button><button id="copy">Copy link to this drill</button></div></div>
+<div class="confirm hide" id="confirm" role="alert"><p id="confirmMsg"></p><div class="btns"><button class="pri" id="confirmYes">Submit now</button><button id="confirmNo">Keep going</button></div></div>
 <div class="strip" id="strip"></div>
 </div></div>
 <div class="wrap narrow dhead"><h2 id="dt"></h2><p id="db"></p></div>
+<div class="wrap narrow"><div class="res hide" id="res" tabindex="-1"></div><div class="intro hide" id="intro"></div></div>
 <main class="wrap narrow" id="qs"></main>
 <div class="wrap narrow"><div class="done hide" id="done"></div></div>
 </section>
@@ -121,26 +148,45 @@ const $=id=>document.getElementById(id);
 const LS={get(k,d){try{const v=localStorage.getItem('aifd-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('aifd-'+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem('aifd-'+k)}catch(e){}}};
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const all=()=>D.flatMap((s,si)=>s.qs.map((_,qi)=>[si,qi]));
-const toast=t=>{const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)};
+const toast=t=>{const e=document.createElement('div');e.className='toast';e.setAttribute('role','status');e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),3200)};
 const copyLink=async h=>{const u=location.href.split('#')[0]+(h?'#'+h:'');try{await navigator.clipboard.writeText(u);toast('Link copied')}catch(e){toast('Copy this link: '+u)}};
+const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* a session: {key,title,blurb,items:[[set,q,[option order]]],ans:{},start?,mins?} */
+/* Mock exam: 65 questions in 90 minutes, weighted roughly like the AIF-C01 domains
+   (D1 20%, D2 24%, D3 28%, D4 14%, D5 14%). Sets not listed here share the remainder evenly. */
+const MOCK_N=65,MOCK_MINS=90,PASS=70;
+const MOCK_PLAN={'ai-ml':7,'ml-stats':6,'genai':12,'fm-apps':14,'responsible':8,'security':8,'services':10};
+const mockQuota=()=>{
+ const unk=D.filter(s=>!MOCK_PLAN[s.id]),share=unk.length?Math.max(1,Math.round(MOCK_N/D.length)):0;
+ const raw=D.map(s=>MOCK_PLAN[s.id]||share),tot=raw.reduce((a,b)=>a+b,0)||1;
+ const q=raw.map((w,i)=>Math.min(D[i].qs.length,Math.round(w*MOCK_N/tot)));
+ let diff=Math.min(MOCK_N,all().length)-q.reduce((a,b)=>a+b,0);
+ for(let g=0;diff!==0&&g<500;g++){const i=g%D.length;if(diff>0&&q[i]<D[i].qs.length){q[i]++;diff--}else if(diff<0&&q[i]>0){q[i]--;diff++}}
+ return q};
+
+/* a session: {key,title,blurb,items:[[set,q,[option order]]],ans:{},start,mins, exam?,v?,flag?,sub?} */
 const makeSession=(key)=>{
  let refs,title,blurb,mins=0;
  const si=D.findIndex(s=>s.id===key);
  if(si>=0){refs=D[si].qs.map((_,qi)=>[si,qi]);title=D[si].title;blurb=D[si].dom+'. '+D[si].blurb}
  else if(key==='mixed'){refs=shuf(all()).slice(0,20);title='Mixed practice';blurb='20 random questions from every topic.'}
- else if(key==='mock'){refs=shuf(all()).slice(0,65);title='Mock exam';blurb='65 random questions from all topics. You have 90 minutes; the real exam passes at about 70%.';mins=90}
+ else if(key==='mock'){const q=mockQuota();refs=shuf(D.flatMap((s,si)=>shuf(s.qs.map((_,qi)=>[si,qi])).slice(0,q[si])));
+  return {key,v:2,exam:true,title:'Mock exam',blurb:`${refs.length} questions from all ${D.length} topics, ${MOCK_MINS} minutes. Nothing is marked until you submit.`,mins:MOCK_MINS,start:0,sub:false,flag:{},
+   items:refs.map(([s,q])=>[s,q,shuf([0,1,2,3])]),ans:{}}}
  else return null;
  return {key,title,blurb,mins,start:mins?Date.now():0,items:refs.map(([s,q])=>[s,q,shuf([0,1,2,3])]),ans:{}};
 };
 const getSession=key=>{let s=LS.get('s-'+key,null);
  if(s&&s.items.some(([a,b])=>!D[a]||!D[a].qs[b]))s=null;
+ if(s&&key==='mock'&&s.v!==2)s=null; /* the old mock marked each answer instantly: start a fresh exam */
  if(!s){s=makeSession(key);if(s)LS.set('s-'+key,s)}return s};
 
 let S=null,onlyMissed=false,tick=null;
 const save=()=>LS.set('s-'+S.key,S);
-const correct=(it,pick)=>pick===it[2].indexOf(D[it[0]].qs[it[1]][2]);
+const correct=(it,pick)=>pick!==undefined&&pick===it[2].indexOf(D[it[0]].qs[it[1]][2]);
+const live=()=>S.exam&&!S.sub; /* exam running: hold all marking */
+const nAns=()=>Object.keys(S.ans).length;
+const nRight=()=>S.items.filter((it,n)=>correct(it,S.ans[n])).length;
 
 const home=()=>{
  $('home').classList.remove('hide');$('drill').classList.add('hide');clearInterval(tick);document.title='AIF-C01 Practice Drills';
@@ -149,52 +195,118 @@ const home=()=>{
   const a=ss?Object.keys(ss.ans).length:0,c=ss?Object.keys(ss.ans).filter(n=>correct(ss.items[n],ss.ans[n])).length:0;tq+=s.qs.length;ta+=a;tc+=c;
   return`<a class="tile" href="#${s.id}" style="--c:${COL[i%COL.length]}"><span class="d">${s.dom}</span><h3>${s.title}</h3><p>${s.blurb}</p><div class="mini">${cells}</div><span class="meta"><span>${a?`${c} of ${a} right`:`${s.qs.length} questions`}</span><span>${a===s.qs.length?'Review →':a?'Continue →':'Start →'}</span></span></a>`}).join('');
  const ex=document.querySelector('.extra');ex.querySelectorAll('.moved').forEach(t=>t.remove());if(D.length%3===1){const last=$('tiles').lastElementChild;last.classList.add('moved');ex.prepend(last);ex.style.gridTemplateColumns='repeat(3,minmax(0,1fr))'}else ex.style.gridTemplateColumns='';
- for(const k of ['mixed','mock']){const ss=LS.get('s-'+k,null);$(k==='mixed'?'mixmeta':'mockmeta').textContent=ss&&Object.keys(ss.ans).length?`${Object.keys(ss.ans).length} of ${ss.items.length} answered`:'Not started'}
+ {const ss=LS.get('s-mixed',null);$('mixmeta').textContent=ss&&Object.keys(ss.ans).length?`${Object.keys(ss.ans).length} of ${ss.items.length} answered`:'Not started'}
+ {const ss=LS.get('s-mock',null),best=LS.get('best-mock',0);let t='Not started';
+  if(ss&&ss.v===2&&ss.sub){const c=ss.items.filter((it,n)=>correct(it,ss.ans[n])).length;t=`Last score ${Math.round(c/ss.items.length*100)}%`}
+  else if(ss&&ss.v===2&&ss.start)t=`In progress: ${Object.keys(ss.ans).length} of ${ss.items.length} answered`;
+  else if(best)t=`Best score ${best}%`;
+  $('mockmeta').textContent=t}
  $('stats').innerHTML=`<span><b>${D.length}</b>topic sets</span><span><b>${tq}</b>questions</span><span><b>${ta}</b>answered by you</span><span><b>${ta?Math.round(tc/ta*100)+'%':'–'}</b>your accuracy</span>`;
 };
 
 const paint=n=>{const it=S.items[n],q=D[it[0]].qs[it[1]],sec=$('q'+(n+1)),pick=S.ans[n],btns=sec.querySelectorAll('.opts button'),ex=sec.querySelector('.ex'),cell=$('strip').children[n],ci=it[2].indexOf(q[2]);
- btns.forEach((b,i)=>{b.disabled=pick!==undefined;b.className=pick===undefined?'':i===ci?'right':i===pick?'wrong':'dim'});
- cell.className=pick===undefined?'':pick===ci?'ok':'no';
- if(pick===undefined){ex.className='ex hide';ex.innerHTML='';return}
+ if(live()){const fl=!!S.flag[n];
+  btns.forEach((b,i)=>{b.disabled=false;b.className=i===pick?'sel':'';b.setAttribute('aria-pressed',i===pick)});
+  cell.className=fl?'fl':pick===undefined?'':'ans';cell.setAttribute('aria-label',`Question ${n+1}: ${pick===undefined?'not answered':'answered'}${fl?', flagged':''}`);
+  sec.classList.toggle('flagged',fl);const f=sec.querySelector('.flag');if(f){f.setAttribute('aria-pressed',fl);f.textContent=fl?'Flagged for review':'Flag for review'}
+  ex.className='ex hide';ex.innerHTML='';return}
+ sec.classList.remove('flagged');btns.forEach(b=>b.removeAttribute('aria-pressed'));
+ const shown=S.exam||pick!==undefined; /* a submitted exam reveals every answer, answered or not */
+ btns.forEach((b,i)=>{b.disabled=shown;b.className=!shown?'':i===ci?'right':i===pick?'wrong':'dim'});
+ cell.className=!shown?'':pick===ci?'ok':'no';cell.setAttribute('aria-label',`Question ${n+1}${shown?(pick===ci?': right':': wrong'):''}`);
+ if(!shown){ex.className='ex hide';ex.innerHTML='';return}
  const ok=pick===ci;ex.className='ex';ex.style.setProperty('--c',ok?'var(--ok)':'var(--bad)');
- ex.innerHTML=`<b>${ok?'Correct.':'Not quite. The answer is '+'ABCD'[ci]+'.'}</b> ${q[3]}${ok?'':`<button class="retry" data-n="${n}">Try this one again</button>`}`};
+ const head=ok?'Correct.':pick===undefined?`Not answered. The answer is ${'ABCD'[ci]}.`:`Not quite. The answer is ${'ABCD'[ci]}.`;
+ ex.innerHTML=`<b>${head}</b> ${q[3]}${ok||S.exam?'':`<button class="retry" data-n="${n}">Try this one again</button>`}`};
 
-const tally=()=>{const k=Object.keys(S.ans),c=k.filter(n=>correct(S.items[n],S.ans[n])).length,N=S.items.length;
- $('sc').innerHTML=`${c} / ${k.length}<small>answered ${k.length} of ${N}</small><span class="timer" id="tm"></span>`;
+const results=()=>{const N=S.items.length,c=nRight(),pct=Math.round(c/N*100),pass=pct>=PASS,un=N-nAns();
+ const by=D.map((s,si)=>({s,si,t:0,c:0}));S.items.forEach((it,n)=>{by[it[0]].t++;if(correct(it,S.ans[n]))by[it[0]].c++});
+ const rows=by.filter(b=>b.t).sort((a,b)=>a.c/a.t-b.c/b.t);
+ const miss=S.items.map((_,n)=>n).filter(n=>!correct(S.items[n],S.ans[n]));
+ const weak=rows.filter(b=>b.c/b.t<PASS/100).slice(0,2);
+ $('res').className='res';
+ $('res').innerHTML=`<p class="verdict ${pass?'pass':'fail'}">${pass?'Pass':'Below the pass mark'}</p><div class="big">${pct}%</div>
+<p>${c} of ${N} right${un?`, ${un} left unanswered`:''}. The real exam is scored from 100 to 1,000 and passes at 700, so aim for ${PASS}% or more here.${weak.length?` Your weakest ${weak.length>1?'topics were':'topic was'} ${weak.map(b=>`<a href="#${b.s.id}">${b.s.title}</a>`).join(' and ')}: drill ${weak.length>1?'those sets':'that set'} next.`:''}</p>
+<h3>By topic</h3><div class="brk">${rows.map(b=>`<div style="--c:${b.c/b.t>=PASS/100?'var(--ok)':'var(--bad)'}"><span>${b.s.title}</span><b>${b.c} / ${b.t}</b><span class="meter"><i style="width:${Math.round(b.c/b.t*100)}%"></i></span></div>`).join('')}</div>
+${miss.length?`<h3>${miss.length} to review</h3><p>Each link jumps to the question with its explanation.</p><ul class="misslist">${miss.map(n=>{const it=S.items[n],q=D[it[0]].qs[it[1]],t=q[0].length>110?q[0].slice(0,107)+'…':q[0];return`<li><a href="#q${n+1}"><b>Q${n+1}</b> ${t}<br><span>${D[it[0]].title}${S.ans[n]===undefined?' · not answered':''}</span></a></li>`}).join('')}</ul>`:'<p>No misses. Well done.</p>'}
+<div class="next"><button class="pri" id="again2">Take a new mock exam</button><button id="home3">Back to all topics</button></div>`;
+ $('again2').onclick=()=>{LS.del('s-mock');open('mock')};$('home3').onclick=()=>{location.hash=''}};
+
+const tally=()=>{const k=Object.keys(S.ans),c=nRight(),N=S.items.length;
+ $('confirm').classList.toggle('hide',!live()||$('confirm').dataset.open!=='1');
+ $('submit').classList.toggle('hide',!live());
+ $('missed').classList.toggle('hide',live());$('copy').classList.toggle('hide',live());
+ $('reset').textContent=S.exam?'New exam':'Start again';
+ if(live()){const fl=Object.keys(S.flag).filter(n=>S.flag[n]).length;
+  $('sc').innerHTML=`${k.length} / ${N}<small>answered${fl?`, ${fl} flagged`:''}</small><span class="timer" id="tm"></span>`;
+  $('done').className='done hide';clock();return}
+ $('sc').innerHTML=`${c} / ${S.exam?N:k.length}<small>${S.exam?'right':`answered ${k.length} of ${N}`}</small><span class="timer" id="tm"></span>`;
  const d=$('done');
- if(k.length===N){const pct=Math.round(c/N*100),miss=S.items.map((_,n)=>n).filter(n=>!correct(S.items[n],S.ans[n]));
-  d.className='done';d.innerHTML=`<h2>You scored ${c} out of ${N} (${pct}%)</h2><p>${pct>=80?'Strong result. Review any you missed, then try another topic or the mock exam.':pct>=70?'Around the pass mark. Re-read the explanations for the red ones and retry them.':'Below the pass mark for now. Use "Show only missed", read each explanation, then try again.'}</p>${miss.length?'<p>Missed: '+miss.map(n=>`<a href="#q${n+1}">Q${n+1}</a>`).join(', ')+'</p>':''}<div class="next">${S.key==='mixed'||S.key==='mock'?'<button class="pri" id="again">New random set</button>':''}<button id="home2">Back to all topics</button></div>`;
+ if(S.exam){d.className='done hide'}
+ else if(k.length===N){const pct=Math.round(c/N*100),miss=S.items.map((_,n)=>n).filter(n=>!correct(S.items[n],S.ans[n]));
+  d.className='done';d.innerHTML=`<h2>You scored ${c} out of ${N} (${pct}%)</h2><p>${pct>=80?'Strong result. Review any you missed, then try another topic or the mock exam.':pct>=70?'Around the pass mark. Re-read the explanations for the red ones and retry them.':'Below the pass mark for now. Use "Show only missed", read each explanation, then try again.'}</p>${miss.length?'<p>Missed: '+miss.map(n=>`<a href="#q${n+1}">Q${n+1}</a>`).join(', ')+'</p>':''}<div class="next">${S.key==='mixed'?'<button class="pri" id="again">New random set</button>':''}<button id="home2">Back to all topics</button></div>`;
   $('home2').onclick=()=>{location.hash=''};if($('again'))$('again').onclick=()=>{LS.del('s-'+S.key);open(S.key)};
   if(!LS.get('best-'+S.key,0)||pct>LS.get('best-'+S.key,0))LS.set('best-'+S.key,pct)}
  else d.className='done hide';
  document.querySelectorAll('#qs .q').forEach((s,n)=>s.classList.toggle('hide',onlyMissed&&correct(S.items[n],S.ans[n])));
  clock()};
 
-const clock=()=>{const t=$('tm');if(!t||!S.mins)return;const left=S.start+S.mins*60000-Date.now();
- if(Object.keys(S.ans).length===S.items.length){t.textContent='';return}
- if(left<=0){t.textContent='Time is up. Finish at your own pace.';return}
- const m=Math.floor(left/60000),s=Math.floor(left%60000/1000);t.textContent=`${m}:${String(s).padStart(2,'0')} left`};
+const submit=(auto)=>{if(!live())return;S.sub=true;S.end=Date.now();save();clearInterval(tick);$('confirm').dataset.open='';
+ const pct=Math.round(nRight()/S.items.length*100);if(!LS.get('best-mock',0)||pct>LS.get('best-mock',0))LS.set('best-mock',pct);
+ S.items.forEach((_,n)=>paint(n));results();tally();
+ if(auto)toast('Time is up. Your exam has been submitted.');
+ scrollTo(0,0);$('res').focus({preventScroll:true})};
+
+const clock=()=>{const t=$('tm');if(!t||!S.mins)return;
+ if(S.exam&&!S.start){t.textContent='';return}
+ if(S.exam&&S.sub){const used=Math.round(((S.end||Date.now())-S.start)/60000);t.textContent=used<1?'took under a minute':`took ${Math.min(used,S.mins)} min`;return}
+ const left=S.start+S.mins*60000-Date.now();
+ if(!S.exam&&Object.keys(S.ans).length===S.items.length){t.textContent='';return}
+ if(left<=0){if(S.exam){submit(true);return}t.textContent='Time is up. Finish at your own pace.';return}
+ const m=Math.floor(left/60000),s=Math.floor(left%60000/1000);t.textContent=`${m}:${String(s).padStart(2,'0')} left`;
+ t.style.color=S.exam&&left<5*60000?'var(--bad)':''};
+
+const intro=()=>{const by=D.map(s=>({s,t:0}));S.items.forEach(it=>by[it[0]].t++);
+ $('intro').className='intro';
+ $('intro').innerHTML=`<ul><li>${S.items.length} questions, ${S.mins} minutes. The clock starts when you press Start and keeps running if you leave the page.</li><li>Nothing is marked while you work. You can change answers and flag questions to come back to.</li><li>Submit when you are done. If time runs out, the exam submits itself.</li><li>You then get your score, a breakdown by topic and the explanation for every question you missed. Unanswered questions count as wrong.</li></ul>
+<h3>What is in this exam</h3><div class="plan">${by.filter(b=>b.t).map(b=>`<div><span>${b.s.title}</span><b>${b.t}</b></div>`).join('')}</div>
+<div class="next"><button class="pri" id="begin">Start the exam</button><button id="home4">Back to all topics</button></div>`;
+ $('begin').onclick=()=>{S.start=Date.now();save();open('mock')};$('home4').onclick=()=>{location.hash=''}};
 
 const open=key=>{S=getSession(key);if(!S){location.hash='';return}
- onlyMissed=false;$('missed').textContent='Show only missed';
+ onlyMissed=false;$('missed').textContent='Show only missed';$('confirm').dataset.open='';
  $('home').classList.add('hide');$('drill').classList.remove('hide');document.title=S.title+' · AIF-C01 drills';
  $('dt').textContent=S.title;$('db').textContent=S.blurb;
+ $('res').className='res hide';$('intro').className='intro hide';$('res').innerHTML='';
+ const pre=S.exam&&!S.start;
+ document.querySelector('#drill .bar').classList.toggle('hide',pre);
+ clearInterval(tick);
+ if(pre){$('qs').innerHTML='';$('strip').innerHTML='';$('done').className='done hide';intro();scrollTo(0,0);return}
  $('strip').style.setProperty('--n',Math.min(S.items.length,S.items.length>40?33:20));
  $('strip').innerHTML=S.items.map((_,n)=>`<a href="#q${n+1}" aria-label="Question ${n+1}"></a>`).join('');
- $('qs').innerHTML=S.items.map((it,n)=>{const set=D[it[0]],q=set.qs[it[1]];return`<section class="q" id="q${n+1}"><div class="tag">Question ${n+1} of ${S.items.length} · ${set.title}</div><h3>${q[0]}</h3><div class="opts">${it[2].map((o,i)=>`<button data-n="${n}" data-i="${i}"><b>${'ABCD'[i]}</b><span>${q[1][o]}</span></button>`).join('')}</div><div class="ex hide"></div></section>`}).join('');
- S.items.forEach((_,n)=>paint(n));tally();clearInterval(tick);if(S.mins)tick=setInterval(clock,1000);scrollTo(0,0)};
+ $('qs').innerHTML=S.items.map((it,n)=>{const set=D[it[0]],q=set.qs[it[1]];return`<section class="q" id="q${n+1}"><div class="tag">Question ${n+1} of ${S.items.length} · ${set.title}</div><h3>${q[0]}</h3><div class="opts">${it[2].map((o,i)=>`<button data-n="${n}" data-i="${i}"><b>${'ABCD'[i]}</b><span>${q[1][o]}</span></button>`).join('')}</div><div class="ex hide"></div>${S.exam&&!S.sub?`<div class="qfoot"><button class="flag" data-n="${n}" aria-pressed="false">Flag for review</button></div>`:''}</section>`}).join('');
+ S.items.forEach((_,n)=>paint(n));if(S.exam&&S.sub)results();tally();
+ if(S.mins&&!(S.exam&&S.sub))tick=setInterval(clock,1000);scrollTo(0,0)};
 
-$('qs').addEventListener('click',e=>{const r=e.target.closest('.retry');if(r){const n=+r.dataset.n;delete S.ans[n];save();paint(n);tally();return}
+$('qs').addEventListener('click',e=>{
+ const f=e.target.closest('.flag');if(f&&live()){const n=+f.dataset.n;if(S.flag[n])delete S.flag[n];else S.flag[n]=1;save();paint(n);tally();return}
+ const r=e.target.closest('.retry');if(r){const n=+r.dataset.n;delete S.ans[n];save();paint(n);tally();return}
  const b=e.target.closest('.opts button');if(!b||b.disabled)return;const n=+b.dataset.n;S.ans[n]=+b.dataset.i;save();paint(n);tally()});
-$('reset').onclick=()=>{LS.del('s-'+S.key);open(S.key)};
+$('submit').onclick=()=>{const un=S.items.length-nAns(),fl=Object.keys(S.flag).filter(n=>S.flag[n]).length;
+ const bits=[];if(un)bits.push(`${un} unanswered (they count as wrong)`);if(fl)bits.push(`${fl} flagged`);
+ $('confirmMsg').textContent=bits.length?`You have ${bits.join(' and ')}. Submit anyway?`:'All questions answered. Submit and see your score?';
+ $('confirm').dataset.open='1';tally();$('confirmYes').focus()};
+$('confirmYes').onclick=()=>submit(false);
+$('confirmNo').onclick=()=>{$('confirm').dataset.open='';tally();const u=S.items.findIndex((_,n)=>S.ans[n]===undefined);if(u>=0)$('q'+(u+1)).scrollIntoView({behavior:reduce()?'auto':'smooth'})};
+$('reset').onclick=()=>{if(live()&&nAns()&&$('reset').dataset.sure!=='1'){$('reset').dataset.sure='1';$('reset').textContent='Discard this exam?';setTimeout(()=>{$('reset').dataset.sure='';if(S)tally()},4000);return}
+ $('reset').dataset.sure='';LS.del('s-'+S.key);open(S.key)};
 $('missed').onclick=()=>{onlyMissed=!onlyMissed;$('missed').textContent=onlyMissed?'Show all questions':'Show only missed';tally()};
 $('copy').onclick=()=>copyLink(S.key);
 $('copyHome').onclick=()=>copyLink('');
 
 const route=()=>{const h=location.hash.slice(1);if(/^q\d+$/.test(h)&&S&&!$('drill').classList.contains('hide'))return;
  if(h&&(D.some(s=>s.id===h)||h==='mixed'||h==='mock'))open(h);else home()};
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#q"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(t){e.preventDefault();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#q"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(t){e.preventDefault();t.scrollIntoView({behavior:reduce()?'auto':'smooth'})}});
 window.addEventListener('hashchange',route);
 if(!D.length)$('tiles').innerHTML='<p>The question bank could not be loaded. Make sure questions.js sits next to this page.</p>';
 route();
