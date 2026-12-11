@@ -5,7 +5,7 @@ Free revision material for the AIF-C01 exam. It is plain HTML with no build step
 | Page | What it is |
 |---|---|
 | `index.html` | Study guide: all five exam domains, an ML and statistics deep dive with a confusion-matrix calculator, service picker, comparison tables, flashcards and a quiz |
-| `drills.html` | Practice drills: 7 topic sets of 20 questions (140 total), a mixed random set and a 65-question, 90-minute mock exam |
+| `drills.html` | Practice drills: 7 topic sets of 20 questions (140 total), a mixed random set and a 65-question, 90-minute mock exam. The mock exam is weighted across all 7 topics like the real exam domains, holds all marking until you submit (or time runs out), then shows your score, a breakdown by topic and explanations for every miss |
 | `questions.js` | The drill question bank. Add a set or a question here and it appears in `drills.html` |
 
 Each drill has its own shareable link, for example `drills.html#security`, `drills.html#ml-stats` or `drills.html#mock`.
