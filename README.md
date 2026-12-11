@@ -1,7 +1,21 @@
-# AWS Certified AI Practitioner (AIF-C01) Study Guide
+# AWS Certified AI Practitioner (AIF-C01) study guide and practice drills
 
-A single-page revision site for the AIF-C01 exam: notes for all five exam domains, an AWS service picker, comparison tables, flashcards and a practice quiz.
+Free revision material for the AIF-C01 exam. It is plain HTML with no build step and no accounts, so anyone can use it.
 
-Open `index.html` in a browser, or serve it with GitHub Pages (Settings → Pages → deploy from this branch, root folder).
+| Page | What it is |
+|---|---|
+| `index.html` | Study guide: all five exam domains, an ML and statistics deep dive with a confusion-matrix calculator, service picker, comparison tables, flashcards and a quiz |
+| `drills.html` | Practice drills: 7 topic sets of 20 questions (140 total), a mixed random set and a 65-question, 90-minute mock exam |
+| `questions.js` | The drill question bank. Add a set or a question here and it appears in `drills.html` |
 
-These are independent study notes, not affiliated with AWS or any course provider.
+Each drill has its own shareable link, for example `drills.html#security`, `drills.html#ml-stats` or `drills.html#mock`.
+
+## Hosting
+
+Turn on GitHub Pages (Settings → Pages → Deploy from a branch → this branch, `/ (root)`). The site is then served at `https://<user>.github.io/<repo>/`. To run it locally, open `index.html` in a browser.
+
+## Adding questions
+
+Each question in `questions.js` is `[question, [four options], index of the correct option, explanation]`. Options are shuffled when shown, so the correct option can be in any position.
+
+These are original practice questions written against the public exam guide. They are not real exam questions and are not affiliated with AWS.

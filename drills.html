@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIF-C01 Practice Drills</title>
+<meta name="claude:search" content="Free interactive practice drills for the AWS Certified AI Practitioner (AIF-C01) exam: seven topic sets of 20 questions each, plus a random mixed set and a 65-question timed mock exam. Click an answer to see instantly whether it is right, with an explanation; scores and missed questions are tracked in the browser. White exam-workbook look with a coloured progress strip, like a question bank or practice test app.">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study: a calm exam workbook anyone can pick up
+   IDEA a printed question bank: a contents page of topic tabs, then practice papers you mark as you go
+   PICTURE on the home page, each topic tab carries its own 20-cell score strip; inside a drill, the sticky strip fills green/red
+   COLOUR white ground, ink #14161a, deep teal #0b5d63 lead, one hue per topic, brick for wrong; night #0d1416
+   TYPE Libre Caslon Text titles + Inter text
+   LAYOUT home: title, then a grid of topic tabs (3 / 2 / 1 columns); drill: sticky score bar over one 820px column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e6ecec);--mute:light-dark(#545b63,#9fb0b2);--rule:light-dark(#dfe3e6,#24343a);--soft:light-dark(#f2f6f6,#13201f);--teal:light-dark(#0b5d63,#5fc3c9);--ok:light-dark(#1d6b3a,#6fd39a);--bad:light-dark(#a5302a,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1{font:400 clamp(32px,5vw,48px)/1.06 "Libre Caslon Text",Georgia,serif;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font:400 clamp(24px,3vw,30px)/1.15 "Libre Caslon Text",Georgia,serif;margin:0}
+a{color:var(--teal)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.narrow{max-width:880px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px;border-bottom:1px solid var(--rule);font-size:14px;flex-wrap:wrap}
+.top a{text-decoration:none;font-weight:600}
+.hero{padding-top:clamp(24px,4vw,48px);padding-bottom:8px}
+.hero p{color:var(--mute);max-width:64ch;margin:12px 0 0}
+.stats{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:18px;font-size:14px;color:var(--mute)}
+.stats b{display:block;font:700 26px/1.1 "Libre Caslon Text",serif;color:var(--ink);white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-top:24px;padding-bottom:16px}
+.tile{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);border:1px solid var(--rule);border-top:6px solid var(--c);border-radius:10px;padding:16px 18px;background:var(--bg);transition:border-color .2s}
+.tile:hover,.tile:focus-visible{border-color:var(--c)}
+.tile .d{font-size:13px;color:var(--mute)}
+.tile h3{margin:0;font:700 19px/1.25 Inter,sans-serif}
+.tile p{margin:0;font-size:14px;color:var(--mute);flex:1}
+.tile .meta{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.mini{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:2px}
+.mini i{height:10px;border-radius:2px;background:var(--soft);border:1px solid var(--rule)}
+.mini i.ok{background:var(--ok);border-color:var(--ok)}.mini i.no{background:var(--bad);border-color:var(--bad)}
+.extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-bottom:28px}
+.extra .tile:not(.moved){border-top-width:1px;background:var(--soft)}
+.share{background:var(--soft);border-radius:10px;padding:18px 20px;margin-bottom:40px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.share p{margin:0;max-width:62ch}
+.bar{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--rule);padding-top:12px;padding-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.score{font:700 clamp(22px,3vw,28px)/1 "Libre Caslon Text",serif;white-space:nowrap}
+.score small{font:500 14px Inter,sans-serif;color:var(--mute);margin-left:6px}
+.timer{font:600 15px Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--mute);margin-left:10px}
+.strip{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px;margin-top:10px}
+.strip a{height:20px;border-radius:3px;background:var(--soft);border:1px solid var(--rule);display:block}
+.strip a.ok{background:var(--ok);border-color:var(--ok)}.strip a.no{background:var(--bad);border-color:var(--bad)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--rule);background:var(--soft);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--teal)}
+button.pri{background:var(--teal);border-color:var(--teal);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.dhead{padding-top:24px;padding-bottom:4px}
+.dhead p{color:var(--mute);margin:8px 0 0}
+.q{padding:24px 0;border-bottom:1px solid var(--rule)}
+.q .tag{font-size:13px;color:var(--mute)}
+.q h3{font:600 18px/1.45 Inter,sans-serif;margin:6px 0 14px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;font-weight:500;padding:12px 14px;line-height:1.4;background:var(--bg);display:flex;gap:10px}
+.opts button b{flex:none;width:1.4em}
+.opts button:disabled{cursor:default}
+.opts .right{border:2px solid var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.opts .wrong{border:2px solid var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.opts .dim{color:var(--mute)}
+.ex{margin-top:12px;padding:14px 16px;border-radius:8px;background:var(--soft);border-left:4px solid var(--c)}
+.ex>b{color:var(--c)}
+.ex button{margin-top:10px;display:block}
+.hide{display:none!important}
+.done{padding:26px 0}
+.done h2{margin-bottom:8px}
+.next{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+footer{padding-top:24px;padding-bottom:48px;color:var(--mute);font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;z-index:9;max-width:calc(100% - 32px)}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.extra{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:600px){.tiles,.extra{grid-template-columns:1fr!important}.strip{gap:1px}.strip a{height:14px}}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap top"><a href="#">AIF-C01 practice drills</a><a href="index.html">Study guide</a></div>
+
+<section id="home">
+<div class="wrap hero">
+<h1>Practice drills for the AWS Certified AI Practitioner exam</h1>
+<p>Pick a topic and answer 20 questions. Each answer is marked instantly with an explanation, and you can retry the ones you missed. Free to use and share. Your progress stays in your own browser.</p>
+<div class="stats" id="stats"></div>
+</div>
+<div class="wrap tiles" id="tiles"></div>
+<div class="wrap extra">
+<a class="tile" href="#mixed" style="--c:var(--teal)"><span class="d">All topics</span><h3>Mixed practice: 20 random questions</h3><p>A fresh random set from every topic each time you start.</p><span class="meta"><span id="mixmeta">Not started</span><span>Start →</span></span></a>
+<a class="tile" href="#mock" style="--c:var(--teal)"><span class="d">Exam rehearsal</span><h3>Mock exam: 65 questions, 90 minutes</h3><p>Same length and time as the real exam, drawn from all topics. Aim for 70% or more.</p><span class="meta"><span id="mockmeta">Not started</span><span>Start →</span></span></a>
+</div>
+<div class="wrap"><div class="share"><p><b>Studying with friends?</b> Every topic has its own link. Open a topic and use “Copy link to this drill”, or copy the address of this page.</p><button id="copyHome">Copy link to this page</button></div></div>
+</section>
+
+<section id="drill" class="hide">
+<div class="bar"><div class="wrap narrow">
+<div class="row"><div class="score" id="sc"></div>
+<div class="btns"><button id="missed">Show only missed</button><button id="reset">Start again</button><button id="copy">Copy link to this drill</button></div></div>
+<div class="strip" id="strip"></div>
+</div></div>
+<div class="wrap narrow dhead"><h2 id="dt"></h2><p id="db"></p></div>
+<main class="wrap narrow" id="qs"></main>
+<div class="wrap narrow"><div class="done hide" id="done"></div></div>
+</section>
+
+<footer class="wrap">Original practice questions written against the public AIF-C01 exam guide. They are not real exam questions and are not affiliated with AWS. Services change, so check the AWS documentation. <a href="index.html">Open the full study guide</a>.</footer>
+
+<script src="questions.js"></script>
+<script>
+{
+const D=window.DRILLS||[];
+const COL=['#0b5d63','#2f6f8f','#3b5ba9','#8a3b6b','#b5832a','#a5452f','#5b6b2f'];
+const $=id=>document.getElementById(id);
+const LS={get(k,d){try{const v=localStorage.getItem('aifd-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('aifd-'+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem('aifd-'+k)}catch(e){}}};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const all=()=>D.flatMap((s,si)=>s.qs.map((_,qi)=>[si,qi]));
+const toast=t=>{const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)};
+const copyLink=async h=>{const u=location.href.split('#')[0]+(h?'#'+h:'');try{await navigator.clipboard.writeText(u);toast('Link copied')}catch(e){toast('Copy this link: '+u)}};
+
+/* a session: {key,title,blurb,items:[[set,q,[option order]]],ans:{},start?,mins?} */
+const makeSession=(key)=>{
+ let refs,title,blurb,mins=0;
+ const si=D.findIndex(s=>s.id===key);
+ if(si>=0){refs=D[si].qs.map((_,qi)=>[si,qi]);title=D[si].title;blurb=D[si].dom+'. '+D[si].blurb}
+ else if(key==='mixed'){refs=shuf(all()).slice(0,20);title='Mixed practice';blurb='20 random questions from every topic.'}
+ else if(key==='mock'){refs=shuf(all()).slice(0,65);title='Mock exam';blurb='65 random questions from all topics. You have 90 minutes; the real exam passes at about 70%.';mins=90}
+ else return null;
+ return {key,title,blurb,mins,start:mins?Date.now():0,items:refs.map(([s,q])=>[s,q,shuf([0,1,2,3])]),ans:{}};
+};
+const getSession=key=>{let s=LS.get('s-'+key,null);
+ if(s&&s.items.some(([a,b])=>!D[a]||!D[a].qs[b]))s=null;
+ if(!s){s=makeSession(key);if(s)LS.set('s-'+key,s)}return s};
+
+let S=null,onlyMissed=false,tick=null;
+const save=()=>LS.set('s-'+S.key,S);
+const correct=(it,pick)=>pick===it[2].indexOf(D[it[0]].qs[it[1]][2]);
+
+const home=()=>{
+ $('home').classList.remove('hide');$('drill').classList.add('hide');clearInterval(tick);document.title='AIF-C01 Practice Drills';
+ let tq=0,ta=0,tc=0;
+ $('tiles').innerHTML=D.map((s,i)=>{const ss=LS.get('s-'+s.id,null),cells=s.qs.map((_,n)=>{if(!ss)return'<i></i>';const p=ss.ans[n];if(p===undefined)return'<i></i>';const ok=correct(ss.items[n],p);return`<i class="${ok?'ok':'no'}"></i>`}).join('');
+  const a=ss?Object.keys(ss.ans).length:0,c=ss?Object.keys(ss.ans).filter(n=>correct(ss.items[n],ss.ans[n])).length:0;tq+=s.qs.length;ta+=a;tc+=c;
+  return`<a class="tile" href="#${s.id}" style="--c:${COL[i%COL.length]}"><span class="d">${s.dom}</span><h3>${s.title}</h3><p>${s.blurb}</p><div class="mini">${cells}</div><span class="meta"><span>${a?`${c} of ${a} right`:`${s.qs.length} questions`}</span><span>${a===s.qs.length?'Review →':a?'Continue →':'Start →'}</span></span></a>`}).join('');
+ const ex=document.querySelector('.extra');ex.querySelectorAll('.moved').forEach(t=>t.remove());if(D.length%3===1){const last=$('tiles').lastElementChild;last.classList.add('moved');ex.prepend(last);ex.style.gridTemplateColumns='repeat(3,minmax(0,1fr))'}else ex.style.gridTemplateColumns='';
+ for(const k of ['mixed','mock']){const ss=LS.get('s-'+k,null);$(k==='mixed'?'mixmeta':'mockmeta').textContent=ss&&Object.keys(ss.ans).length?`${Object.keys(ss.ans).length} of ${ss.items.length} answered`:'Not started'}
+ $('stats').innerHTML=`<span><b>${D.length}</b>topic sets</span><span><b>${tq}</b>questions</span><span><b>${ta}</b>answered by you</span><span><b>${ta?Math.round(tc/ta*100)+'%':'–'}</b>your accuracy</span>`;
+};
+
+const paint=n=>{const it=S.items[n],q=D[it[0]].qs[it[1]],sec=$('q'+(n+1)),pick=S.ans[n],btns=sec.querySelectorAll('.opts button'),ex=sec.querySelector('.ex'),cell=$('strip').children[n],ci=it[2].indexOf(q[2]);
+ btns.forEach((b,i)=>{b.disabled=pick!==undefined;b.className=pick===undefined?'':i===ci?'right':i===pick?'wrong':'dim'});
+ cell.className=pick===undefined?'':pick===ci?'ok':'no';
+ if(pick===undefined){ex.className='ex hide';ex.innerHTML='';return}
+ const ok=pick===ci;ex.className='ex';ex.style.setProperty('--c',ok?'var(--ok)':'var(--bad)');
+ ex.innerHTML=`<b>${ok?'Correct.':'Not quite. The answer is '+'ABCD'[ci]+'.'}</b> ${q[3]}${ok?'':`<button class="retry" data-n="${n}">Try this one again</button>`}`};
+
+const tally=()=>{const k=Object.keys(S.ans),c=k.filter(n=>correct(S.items[n],S.ans[n])).length,N=S.items.length;
+ $('sc').innerHTML=`${c} / ${k.length}<small>answered ${k.length} of ${N}</small><span class="timer" id="tm"></span>`;
+ const d=$('done');
+ if(k.length===N){const pct=Math.round(c/N*100),miss=S.items.map((_,n)=>n).filter(n=>!correct(S.items[n],S.ans[n]));
+  d.className='done';d.innerHTML=`<h2>You scored ${c} out of ${N} (${pct}%)</h2><p>${pct>=80?'Strong result. Review any you missed, then try another topic or the mock exam.':pct>=70?'Around the pass mark. Re-read the explanations for the red ones and retry them.':'Below the pass mark for now. Use "Show only missed", read each explanation, then try again.'}</p>${miss.length?'<p>Missed: '+miss.map(n=>`<a href="#q${n+1}">Q${n+1}</a>`).join(', ')+'</p>':''}<div class="next">${S.key==='mixed'||S.key==='mock'?'<button class="pri" id="again">New random set</button>':''}<button id="home2">Back to all topics</button></div>`;
+  $('home2').onclick=()=>{location.hash=''};if($('again'))$('again').onclick=()=>{LS.del('s-'+S.key);open(S.key)};
+  if(!LS.get('best-'+S.key,0)||pct>LS.get('best-'+S.key,0))LS.set('best-'+S.key,pct)}
+ else d.className='done hide';
+ document.querySelectorAll('#qs .q').forEach((s,n)=>s.classList.toggle('hide',onlyMissed&&correct(S.items[n],S.ans[n])));
+ clock()};
+
+const clock=()=>{const t=$('tm');if(!t||!S.mins)return;const left=S.start+S.mins*60000-Date.now();
+ if(Object.keys(S.ans).length===S.items.length){t.textContent='';return}
+ if(left<=0){t.textContent='Time is up. Finish at your own pace.';return}
+ const m=Math.floor(left/60000),s=Math.floor(left%60000/1000);t.textContent=`${m}:${String(s).padStart(2,'0')} left`};
+
+const open=key=>{S=getSession(key);if(!S){location.hash='';return}
+ onlyMissed=false;$('missed').textContent='Show only missed';
+ $('home').classList.add('hide');$('drill').classList.remove('hide');document.title=S.title+' · AIF-C01 drills';
+ $('dt').textContent=S.title;$('db').textContent=S.blurb;
+ $('strip').style.setProperty('--n',Math.min(S.items.length,S.items.length>40?33:20));
+ $('strip').innerHTML=S.items.map((_,n)=>`<a href="#q${n+1}" aria-label="Question ${n+1}"></a>`).join('');
+ $('qs').innerHTML=S.items.map((it,n)=>{const set=D[it[0]],q=set.qs[it[1]];return`<section class="q" id="q${n+1}"><div class="tag">Question ${n+1} of ${S.items.length} · ${set.title}</div><h3>${q[0]}</h3><div class="opts">${it[2].map((o,i)=>`<button data-n="${n}" data-i="${i}"><b>${'ABCD'[i]}</b><span>${q[1][o]}</span></button>`).join('')}</div><div class="ex hide"></div></section>`}).join('');
+ S.items.forEach((_,n)=>paint(n));tally();clearInterval(tick);if(S.mins)tick=setInterval(clock,1000);scrollTo(0,0)};
+
+$('qs').addEventListener('click',e=>{const r=e.target.closest('.retry');if(r){const n=+r.dataset.n;delete S.ans[n];save();paint(n);tally();return}
+ const b=e.target.closest('.opts button');if(!b||b.disabled)return;const n=+b.dataset.n;S.ans[n]=+b.dataset.i;save();paint(n);tally()});
+$('reset').onclick=()=>{LS.del('s-'+S.key);open(S.key)};
+$('missed').onclick=()=>{onlyMissed=!onlyMissed;$('missed').textContent=onlyMissed?'Show all questions':'Show only missed';tally()};
+$('copy').onclick=()=>copyLink(S.key);
+$('copyHome').onclick=()=>copyLink('');
+
+const route=()=>{const h=location.hash.slice(1);if(/^q\d+$/.test(h)&&S&&!$('drill').classList.contains('hide'))return;
+ if(h&&(D.some(s=>s.id===h)||h==='mixed'||h==='mock'))open(h);else home()};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#q"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(t){e.preventDefault();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
+window.addEventListener('hashchange',route);
+if(!D.length)$('tiles').innerHTML='<p>The question bank could not be loaded. Make sure questions.js sits next to this page.</p>';
+route();
+}
+</script>
+</body>
+</html>
